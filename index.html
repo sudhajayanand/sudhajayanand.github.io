@@ -89,17 +89,7 @@ section.active { display: block; animation: fadeInUp .4s ease; }
 
 /* ============ HERO ============ */
 .hero { display: flex; gap: 48px; align-items: flex-start; margin-bottom: 0; animation: fadeInUp .6s ease; }
-.hero-photo { flex-shrink: 0; }
-.hero-photo img, .hero-photo .initials {
-  width: 156px; height: 156px; border-radius: 50%; object-fit: cover; display: block;
-  border: 1px solid var(--line);
-}
-.hero-photo .initials {
-  display: none; place-items: center; background: var(--accent); color: #fff;
-  font-family: var(--serif); font-size: 3.2em; letter-spacing: 0.02em;
-}
-.hero-photo.noimg img { display: none; }
-.hero-photo.noimg .initials { display: grid; }
+
 .hero-bio h1 { font-size: 1.7em; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
 .position { font-size: 0.88em; color: #555b64; margin-bottom: 20px; line-height: 1.6; }
 .hero-bio p { font-size: 0.93em; color: var(--body); max-width: 600px; margin-bottom: 16px; line-height: 1.82; }
@@ -203,7 +193,7 @@ footer {
     <a class="nav-name" href="#about">Sudha Jayanand</a>
     <nav>
       <a href="#about">About</a>
-      <a href="#research">Research</a>
+      <a href="#research">Research & Projects</a>
       <a href="#experience">Experience</a>
       <a href="#publications">Publications</a>
       <a href="#awards">Awards</a>
@@ -257,41 +247,24 @@ footer {
     <div class="paper">
       <div class="paper-title">Underwater Data Centres as a Dark-Compute Pathway for Evading International AI Agreements<span class="status-badge"><span class="dot"></span>v2 in progress</span></div>
       <div class="paper-meta">Arcadia Impact (Impact First) &nbsp;·&nbsp; 2026</div>
-      <p class="paper-text">
-        Could you hide a frontier AI training run at the bottom of the sea? Probably only if you're a
-        state, and I'm building the verification framework (borrowed from arms control and the law of
-        the sea) to catch it.
-      </p>
       <div class="paper-links"><a href="https://arxiv.org/abs/2609.18824" target="_blank" rel="noopener">Paper (v1) ↗</a></div>
     </div>
 
     <div class="paper">
       <div class="paper-title">A Proposed Treaty Verification Framework for Orbital Data Centres<span class="status-badge"><span class="dot"></span>In progress</span></div>
       <div class="paper-meta">Arcadia Impact (Impact First) &nbsp;·&nbsp; 2026</div>
-      <p class="paper-text">
-        Nobody can walk into a data centre in orbit to inspect it, so we're designing what a treaty
-        would need to keep one verifiable.
-      </p>
     </div>
 
     <div class="paper">
       <div class="paper-title">How Do LLMs Reason? Evidence from Replicating Conjoint Experiments in the Social Sciences<span class="status-badge"><span class="dot"></span>In progress</span></div>
       <div class="paper-meta">With Bosco Hung, Jamie Cummins, and Nachiket Midha &nbsp;·&nbsp; 2026</div>
-      <p class="paper-text">
-        LLMs standing in for survey respondents will happily explain their choices. We test whether
-        those explanations hold up, or contradict the very choice they were meant to justify.
-      </p>
     </div>
 
     <div class="group-label">Cognitive Science &amp; AI</div>
 
     <div class="paper">
       <div class="paper-title">How People Judge AI Consciousness<span class="status-badge"><span class="dot"></span>Upcoming</span></div>
-      <div class="paper-meta">Human Reinforcement Learning lab, ENS &nbsp;·&nbsp; 2027</div>
-      <p class="paper-text">
-        A survey study of which signs of consciousness people find convincing in AI, and how that
-        compares with expert views.
-      </p>
+      <div class="paper-meta"> ENS &nbsp;·&nbsp; 2027</div>
     </div>
 
     <div class="group-label">Selected Technical Projects</div>
