@@ -2,501 +2,527 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sudha Jayanand</title>
 <meta name="description" content="Sudha Jayanand. Cognitive scientist working on AI safety and governance: compute verification, threat models for international AI agreements, and how language models explain their own behaviour. MSc Cognitive Science, ENS – PSL.">
-<meta name="theme-color" content="#1b3a8c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231b3a8c'/%3E%3Cpath fill='%23bfefff' d='M3 3h4v2H5v2h2v6H3v-2h2V9H3zM9 3h4v8h-2v2H9v-2h2V5H9z'/%3E%3C/svg%3E">
-<script>document.documentElement.className = "js";</script>
+<meta name="theme-color" content="#dceef8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239b1c24'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23fff' font-size='34' font-family='Georgia,serif'%3Esj%3C/text%3E%3C/svg%3E">
+<script>
+  // open the right folder before first paint (no flash, no layout shift)
+  (function (d) {
+    var h = location.hash.slice(1), map = { education: "experience" }, ids = ["about", "research", "experience", "publications", "awards", "writing"];
+    if (/^pub-/.test(h)) h = "publications"; else if (/^exp-/.test(h)) h = "experience"; else if (/^prj-/.test(h)) h = "research";
+    h = map[h] || h;
+    d.className = "js"; d.setAttribute("data-open", ids.indexOf(h) > -1 ? h : "about");
+  })(document.documentElement);
+</script>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"><span></span></div>
 
-<!-- ============ MENU BAR ============ -->
-<header class="menubar">
-  <div class="menubar-inner">
-    <a class="menubar-logo" href="#about"><span aria-hidden="true">◆</span> S.J.J.<span class="visually-hidden"> (Sudha Jayanand), back to top</span></a>
-    <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#research">Research &amp; Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#publications">Publications</a>
-      <a href="#awards">Awards</a>
-      <a href="#writing">Writing</a>
-    </nav>
-    <button class="menubar-term" type="button" data-terminal aria-label="Open terminal (shortcut: backtick key)"><span aria-hidden="true">&gt;_</span></button>
-  </div>
+
+<header class="top">
+  <p class="print-name"><strong>Sudha Jayanand</strong> sudharsana.jayanand@ens.psl.eu · sudha.jjayanand@gmail.com · linkedin.com/in/sudhajjayanand · github.com/sudhajayanand</p>
+  <a class="menubar-logo" href="#about"><span aria-hidden="true">◆</span> S.J.J.<span class="visually-hidden"> (Sudha Jayanand), back to top</span></a>
 </header>
 
-<main id="main" class="page">
+<main id="main">
 
-  <!-- ===================== ABOUT ===================== -->
-  <section id="about" class="about">
-    <div class="hero">
-      <span class="note note-tl" aria-hidden="true">created by: S.J.J.</span>
-      <span class="note note-tr" aria-hidden="true">coord: 48.84N 2.29E</span>
+  <!-- ===================== HERO ===================== -->
+  <!-- Hero pictures: add images/hero-1.jpg … hero-5.jpg (any size, they are cropped to 70×45).
+       Missing ones show a coloured tile with the label instead. -->
+  <section class="hero" aria-labelledby="hero-line">
+    <h1 id="hero-line" class="hero-line">
+      <span class="visually-hidden">Sudha Jayanand: </span>i am
+      <span class="paren" aria-hidden="true"><span class="tile t-olive" data-src="images/hero-1.jpg" data-caption="École Normale Supérieure, Paris"><b>ENS</b></span></span>
+      a cognitive scientist
+      <span class="paren" aria-hidden="true"><span class="tile t-blush" data-src="images/hero-2.jpg" data-caption="London School of Economics"><b>LSE</b></span></span>
+      working on
+      <span class="paren" aria-hidden="true"><span class="tile t-mauve" data-src="images/hero-3.jpg" data-caption="Fieldwork project, Namibia"><b>NAMIBIA</b></span></span>
+      AI safety
+      <span class="paren" aria-hidden="true"><span class="tile t-oxblood" data-src="images/hero-4.jpg" data-caption="Stockholm School of Economics"><b>STOCKHOLM</b></span></span>
+      &amp; how minds
+      <span class="paren" aria-hidden="true"><span class="tile t-olive" data-src="images/hero-5.jpg" data-caption="Arcadia Impact"><b>ARCADIA</b></span></span>
+      make decisions
+    </h1>
+    <p class="curated">Curated by ©Sudha Jayanand</p>
+  </section>
 
-      <div class="hero-text">
-        <p class="kicker">the personal page of</p>
-        <h1 class="name">
-          <span class="name-text">Sudha Jayanand</span>
-          <svg class="pixname" viewBox="0 0 47 16" width="470" height="160" aria-hidden="true" focusable="false"><path fill="currentColor" shape-rendering="crispEdges" d="M1 0h4v1h-4zM0 1h1v1h-1zM0 2h1v1h-1zM1 3h3v1h-3zM4 4h1v1h-1zM4 5h1v1h-1zM0 6h4v1h-4zM6 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h3v1h-3zM12 0h4v1h-4zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h4v1h-4zM18 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h5v1h-5zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM25 0h3v1h-3zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM24 3h5v1h-5zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM2 9h3v1h-3zM3 10h1v1h-1zM3 11h1v1h-1zM3 12h1v1h-1zM3 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM1 15h2v1h-2zM7 9h3v1h-3zM6 10h1v1h-1zM10 10h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM6 12h5v1h-5zM6 13h1v1h-1zM10 13h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM6 15h1v1h-1zM10 15h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM12 10h1v1h-1zM16 10h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM14 13h1v1h-1zM14 14h1v1h-1zM14 15h1v1h-1zM19 9h3v1h-3zM18 10h1v1h-1zM22 10h1v1h-1zM18 11h1v1h-1zM22 11h1v1h-1zM18 12h5v1h-5zM18 13h1v1h-1zM22 13h1v1h-1zM18 14h1v1h-1zM22 14h1v1h-1zM18 15h1v1h-1zM22 15h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM24 10h1v1h-1zM28 10h1v1h-1zM24 11h2v1h-2zM28 11h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM24 13h1v1h-1zM27 13h2v1h-2zM24 14h1v1h-1zM28 14h1v1h-1zM24 15h1v1h-1zM28 15h1v1h-1zM31 9h3v1h-3zM30 10h1v1h-1zM34 10h1v1h-1zM30 11h1v1h-1zM34 11h1v1h-1zM30 12h5v1h-5zM30 13h1v1h-1zM34 13h1v1h-1zM30 14h1v1h-1zM34 14h1v1h-1zM30 15h1v1h-1zM34 15h1v1h-1zM36 9h1v1h-1zM40 9h1v1h-1zM36 10h1v1h-1zM40 10h1v1h-1zM36 11h2v1h-2zM40 11h1v1h-1zM36 12h1v1h-1zM38 12h1v1h-1zM40 12h1v1h-1zM36 13h1v1h-1zM39 13h2v1h-2zM36 14h1v1h-1zM40 14h1v1h-1zM36 15h1v1h-1zM40 15h1v1h-1zM42 9h4v1h-4zM42 10h1v1h-1zM46 10h1v1h-1zM42 11h1v1h-1zM46 11h1v1h-1zM42 12h1v1h-1zM46 12h1v1h-1zM42 13h1v1h-1zM46 13h1v1h-1zM42 14h1v1h-1zM46 14h1v1h-1zM42 15h4v1h-4z"/></svg>
-        </h1>
-        <p class="tagline">
-          <span class="visually-hidden">Cognitive scientist, AI safety researcher, verification frameworks, behavioural science.</span>
-          <span class="tagline-live" aria-hidden="true"><span class="tagline-prompt">&gt;</span> <span class="tagline-text">cognitive scientist</span><span class="cursor"></span></span>
+  <!-- ===================== FOLDERS ===================== -->
+  <div class="cabinet">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <a class="tab c-olive"   role="tab" id="tab-about"        href="#about"        aria-controls="about"><span>about</span></a>
+      <a class="tab c-blush"   role="tab" id="tab-research"     href="#research"     aria-controls="research"><span>research</span></a>
+      <a class="tab c-mauve"   role="tab" id="tab-experience"   href="#experience"   aria-controls="experience"><span>experience</span></a>
+      <a class="tab c-oxblood" role="tab" id="tab-publications" href="#publications" aria-controls="publications"><span>publications</span></a>
+      <a class="tab c-olive"   role="tab" id="tab-awards"       href="#awards"       aria-controls="awards"><span>awards</span></a>
+      <a class="tab c-blush"   role="tab" id="tab-writing"      href="#writing"      aria-controls="writing"><span>writing</span></a>
+    </div>
+
+    <div class="stack">
+      <span class="sheet sheet-1" aria-hidden="true"></span>
+      <span class="sheet sheet-2" aria-hidden="true"></span>
+
+      <!-- ===================== ABOUT ===================== -->
+      <section class="folder c-olive" id="about" role="tabpanel" aria-labelledby="tab-about" tabindex="-1">
+        <p class="label">Folder 01 · about</p>
+        <h2 class="folder-title">about</h2>
+        <p class="label position">MSc Cognitive Science (CogMaster) · École Normale Supérieure – PSL, Paris<br>Resident in AI Safety · Impact First (Arcadia Impact)</p>
+        <div class="bio">
+          <p>
+            I'm a cognitive science student at the École Normale Supérieure, interested in social and political cognition, technology policy, and AI governance. Previously, I graduated from the London School of Economics, and spent a year abroad at the Stockholm School of Economics as a CIVICA student.
+          </p>
+          <p>
+            My interest in cognitive science grew out of cyberpolitics, populism, and a deep curiosity about how institutions can be redesigned for a fairer distribution of power. I believe the governance of AI will matter as much this century as nuclear arms control did in the last, and that it will only work if it is built on a real understanding of how people and machines think.
+            I hope to bridge human–AI interaction research and AI policy, bringing the rigour of cognitive science to the question of how we keep increasingly capable systems accountable.
+          </p>
+        </div>
+
+        <div class="puzzle" id="contact">
+          <svg class="puzzle-svg" viewBox="0 0 392 200" role="img" aria-labelledby="pz-t">
+            <title id="pz-t">A jigsaw in four colours with one piece missing</title>
+            <g class="pz-board">
+        <path class="pc pc-olive" d="M16 16L72 16L72 36.2C72 39 74.2 40.1 77.6 38.4C82.1 36.2 86.6 38.4 86.6 44C86.6 49.6 82.1 51.8 77.6 49.6C74.2 47.9 72 49 72 51.8L72 72L51.8 72C49 72 47.9 69.8 49.6 66.4C51.8 61.9 49.6 57.4 44 57.4C38.4 57.4 36.2 61.9 38.4 66.4C40.1 69.8 39 72 36.2 72L16 72L16 16Z"/>
+        <path class="pc pc-blush" d="M72 16L128 16L128 36.2C128 39 130.2 40.1 133.6 38.4C138.1 36.2 142.6 38.4 142.6 44C142.6 49.6 138.1 51.8 133.6 49.6C130.2 47.9 128 49 128 51.8L128 72L107.8 72C105 72 103.9 74.2 105.6 77.6C107.8 82.1 105.6 86.6 100 86.6C94.4 86.6 92.2 82.1 94.4 77.6C96.1 74.2 95 72 92.2 72L72 72L72 51.8C72 49 74.2 47.9 77.6 49.6C82.1 51.8 86.6 49.6 86.6 44C86.6 38.4 82.1 36.2 77.6 38.4C74.2 40.1 72 39 72 36.2L72 16Z"/>
+        <path class="pc pc-mauve" d="M128 16L184 16L184 36.2C184 39 186.2 40.1 189.6 38.4C194.1 36.2 198.6 38.4 198.6 44C198.6 49.6 194.1 51.8 189.6 49.6C186.2 47.9 184 49 184 51.8L184 72L163.8 72C161 72 159.9 69.8 161.6 66.4C163.8 61.9 161.6 57.4 156 57.4C150.4 57.4 148.2 61.9 150.4 66.4C152.1 69.8 151 72 148.2 72L128 72L128 51.8C128 49 130.2 47.9 133.6 49.6C138.1 51.8 142.6 49.6 142.6 44C142.6 38.4 138.1 36.2 133.6 38.4C130.2 40.1 128 39 128 36.2L128 16Z"/>
+        <path class="pc pc-oxblood" d="M184 16L240 16L240 72L219.8 72C217 72 215.9 74.2 217.6 77.6C219.8 82.1 217.6 86.6 212 86.6C206.4 86.6 204.2 82.1 206.4 77.6C208.1 74.2 207 72 204.2 72L184 72L184 51.8C184 49 186.2 47.9 189.6 49.6C194.1 51.8 198.6 49.6 198.6 44C198.6 38.4 194.1 36.2 189.6 38.4C186.2 40.1 184 39 184 36.2L184 16Z"/>
+        <path class="pc pc-oxblood" d="M16 72L36.2 72C39 72 40.1 69.8 38.4 66.4C36.2 61.9 38.4 57.4 44 57.4C49.6 57.4 51.8 61.9 49.6 66.4C47.9 69.8 49 72 51.8 72L72 72L72 92.2C72 95 69.8 96.1 66.4 94.4C61.9 92.2 57.4 94.4 57.4 100C57.4 105.6 61.9 107.8 66.4 105.6C69.8 103.9 72 105 72 107.8L72 128L51.8 128C49 128 47.9 130.2 49.6 133.6C51.8 138.1 49.6 142.6 44 142.6C38.4 142.6 36.2 138.1 38.4 133.6C40.1 130.2 39 128 36.2 128L16 128L16 72Z"/>
+        <path class="pc pc-olive" d="M72 72L92.2 72C95 72 96.1 74.2 94.4 77.6C92.2 82.1 94.4 86.6 100 86.6C105.6 86.6 107.8 82.1 105.6 77.6C103.9 74.2 105 72 107.8 72L128 72L128 92.2C128 95 125.8 96.1 122.4 94.4C117.9 92.2 113.4 94.4 113.4 100C113.4 105.6 117.9 107.8 122.4 105.6C125.8 103.9 128 105 128 107.8L128 128L107.8 128C105 128 103.9 130.2 105.6 133.6C107.8 138.1 105.6 142.6 100 142.6C94.4 142.6 92.2 138.1 94.4 133.6C96.1 130.2 95 128 92.2 128L72 128L72 107.8C72 105 69.8 103.9 66.4 105.6C61.9 107.8 57.4 105.6 57.4 100C57.4 94.4 61.9 92.2 66.4 94.4C69.8 96.1 72 95 72 92.2L72 72Z"/>
+        <path class="pc pc-mauve" d="M184 72L204.2 72C207 72 208.1 74.2 206.4 77.6C204.2 82.1 206.4 86.6 212 86.6C217.6 86.6 219.8 82.1 217.6 77.6C215.9 74.2 217 72 219.8 72L240 72L240 128L219.8 128C217 128 215.9 130.2 217.6 133.6C219.8 138.1 217.6 142.6 212 142.6C206.4 142.6 204.2 138.1 206.4 133.6C208.1 130.2 207 128 204.2 128L184 128L184 107.8C184 105 186.2 103.9 189.6 105.6C194.1 107.8 198.6 105.6 198.6 100C198.6 94.4 194.1 92.2 189.6 94.4C186.2 96.1 184 95 184 92.2L184 72Z"/>
+        <path class="pc pc-mauve" d="M16 128L36.2 128C39 128 40.1 130.2 38.4 133.6C36.2 138.1 38.4 142.6 44 142.6C49.6 142.6 51.8 138.1 49.6 133.6C47.9 130.2 49 128 51.8 128L72 128L72 148.2C72 151 74.2 152.1 77.6 150.4C82.1 148.2 86.6 150.4 86.6 156C86.6 161.6 82.1 163.8 77.6 161.6C74.2 159.9 72 161 72 163.8L72 184L16 184L16 128Z"/>
+        <path class="pc pc-oxblood" d="M72 128L92.2 128C95 128 96.1 130.2 94.4 133.6C92.2 138.1 94.4 142.6 100 142.6C105.6 142.6 107.8 138.1 105.6 133.6C103.9 130.2 105 128 107.8 128L128 128L128 148.2C128 151 130.2 152.1 133.6 150.4C138.1 148.2 142.6 150.4 142.6 156C142.6 161.6 138.1 163.8 133.6 161.6C130.2 159.9 128 161 128 163.8L128 184L72 184L72 163.8C72 161 74.2 159.9 77.6 161.6C82.1 163.8 86.6 161.6 86.6 156C86.6 150.4 82.1 148.2 77.6 150.4C74.2 152.1 72 151 72 148.2L72 128Z"/>
+        <path class="pc pc-olive" d="M128 128L148.2 128C151 128 152.1 125.8 150.4 122.4C148.2 117.9 150.4 113.4 156 113.4C161.6 113.4 163.8 117.9 161.6 122.4C159.9 125.8 161 128 163.8 128L184 128L184 148.2C184 151 181.8 152.1 178.4 150.4C173.9 148.2 169.4 150.4 169.4 156C169.4 161.6 173.9 163.8 178.4 161.6C181.8 159.9 184 161 184 163.8L184 184L128 184L128 163.8C128 161 130.2 159.9 133.6 161.6C138.1 163.8 142.6 161.6 142.6 156C142.6 150.4 138.1 148.2 133.6 150.4C130.2 152.1 128 151 128 148.2L128 128Z"/>
+        <path class="pc pc-blush" d="M184 128L204.2 128C207 128 208.1 130.2 206.4 133.6C204.2 138.1 206.4 142.6 212 142.6C217.6 142.6 219.8 138.1 217.6 133.6C215.9 130.2 217 128 219.8 128L240 128L240 184L184 184L184 163.8C184 161 181.8 159.9 178.4 161.6C173.9 163.8 169.4 161.6 169.4 156C169.4 150.4 173.9 148.2 178.4 150.4C181.8 152.1 184 151 184 148.2L184 128Z"/>
+        <path class="pc-hole" d="M128 72L148.2 72C151 72 152.1 69.8 150.4 66.4C148.2 61.9 150.4 57.4 156 57.4C161.6 57.4 163.8 61.9 161.6 66.4C159.9 69.8 161 72 163.8 72L184 72L184 92.2C184 95 186.2 96.1 189.6 94.4C194.1 92.2 198.6 94.4 198.6 100C198.6 105.6 194.1 107.8 189.6 105.6C186.2 103.9 184 105 184 107.8L184 128L163.8 128C161 128 159.9 125.8 161.6 122.4C163.8 117.9 161.6 113.4 156 113.4C150.4 113.4 148.2 117.9 150.4 122.4C152.1 125.8 151 128 148.2 128L128 128L128 107.8C128 105 125.8 103.9 122.4 105.6C117.9 107.8 113.4 105.6 113.4 100C113.4 94.4 117.9 92.2 122.4 94.4C125.8 96.1 128 95 128 92.2L128 72Z"/>
+            </g>
+            <g class="pz-loose" style="--dx:150px;--dy:28px">
+              <path class="pc pc-loose" d="M128 72L148.2 72C151 72 152.1 69.8 150.4 66.4C148.2 61.9 150.4 57.4 156 57.4C161.6 57.4 163.8 61.9 161.6 66.4C159.9 69.8 161 72 163.8 72L184 72L184 92.2C184 95 186.2 96.1 189.6 94.4C194.1 92.2 198.6 94.4 198.6 100C198.6 105.6 194.1 107.8 189.6 105.6C186.2 103.9 184 105 184 107.8L184 128L163.8 128C161 128 159.9 125.8 161.6 122.4C163.8 117.9 161.6 113.4 156 113.4C150.4 113.4 148.2 117.9 150.4 122.4C152.1 125.8 151 128 148.2 128L128 128L128 107.8C128 105 125.8 103.9 122.4 105.6C117.9 107.8 113.4 105.6 113.4 100C113.4 94.4 117.9 92.2 122.4 94.4C125.8 96.1 128 95 128 92.2L128 72Z"/>
+            </g>
+          </svg>
+          <div class="pz-text">
+            <button type="button" class="pz-ask" aria-expanded="false" aria-controls="contact-links">do you think you're the missing piece?</button>
+            <ul class="contact-links" id="contact-links">
+              <li><a href="mailto:sudharsana.jayanand@ens.psl.eu">Email (ENS)</a></li>
+              <li><a href="mailto:sudha.jjayanand@gmail.com">Email (Personal)</a></li>
+              <li><a href="https://www.linkedin.com/in/sudhajjayanand" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://github.com/sudhajayanand" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="#writing">Substack</a></li>
+              <li><a href="cv.pdf" target="_blank" rel="noopener">CV ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== RESEARCH ===================== -->
+      <section class="folder c-blush" id="research" role="tabpanel" aria-labelledby="tab-research" tabindex="-1">
+        <p class="label">Folder 02 · research &amp; projects</p>
+        <h2 class="folder-title">tucked inside my folder</h2>
+
+        <h3 class="group-label">AI Safety &amp; Governance</h3>
+        <div class="pockets">
+          <article class="pocket" id="prj-1">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-1-d">
+              <span class="pocket-art p-olive" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:30%"></i><i style="--h:60%"></i><i style="--h:40%"></i><i style="--h:80%"></i></span>
+                <span class="paper pp-note">verification</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">Underwater Data Centres as a Dark-Compute Pathway for Evading International AI Agreements</span>
+              <span class="pocket-year">2026</span>
+            </button>
+            <div class="pocket-detail" id="prj-1-d">
+              <p class='label'>Arcadia Impact (Impact First) · 2026</p>
+              <h4>Underwater Data Centres as a Dark-Compute Pathway for Evading International AI Agreements</h4>
+              <p>Status: v2 in progress</p>
+              <p class='links'><a href="https://arxiv.org/abs/2609.18824" target="_blank" rel="noopener">Paper (v1) ↗<span class="visually-hidden"> for Underwater Data Centres as a Dark-Compute Pathway for Evading International AI Agreements</span></a></p>
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+          <article class="pocket" id="prj-2">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-2-d">
+              <span class="pocket-art p-mauve" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:50%"></i><i style="--h:30%"></i><i style="--h:70%"></i><i style="--h:60%"></i></span>
+                <span class="paper pp-note">treaty design</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">A Proposed Treaty Verification Framework for Orbital Data Centres</span>
+              <span class="pocket-year">2026</span>
+            </button>
+            <div class="pocket-detail" id="prj-2-d">
+              <p class='label'>Arcadia Impact (Impact First) · 2026</p>
+              <h4>A Proposed Treaty Verification Framework for Orbital Data Centres</h4>
+              <p>Status: in progress</p>
+              
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+          <article class="pocket" id="prj-3">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-3-d">
+              <span class="pocket-art p-oxblood" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:60%"></i><i style="--h:80%"></i><i style="--h:50%"></i><i style="--h:70%"></i></span>
+                <span class="paper pp-note">faithfulness</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">How Do LLMs Reason? Evidence from Replicating Conjoint Experiments in the Social Sciences</span>
+              <span class="pocket-year">2026</span>
+            </button>
+            <div class="pocket-detail" id="prj-3-d">
+              <p class='label'>With Bosco Hung, Jamie Cummins, and Nachiket Midha · 2026</p>
+              <h4>How Do LLMs Reason? Evidence from Replicating Conjoint Experiments in the Social Sciences</h4>
+              <p>Status: in progress</p>
+              
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+        </div>
+        <h3 class="group-label">Cognitive Science &amp; AI</h3>
+        <div class="pockets">
+          <article class="pocket" id="prj-4">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-4-d">
+              <span class="pocket-art p-sky" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:20%"></i><i style="--h:40%"></i><i style="--h:60%"></i><i style="--h:80%"></i></span>
+                <span class="paper pp-note">AI minds</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">How People Judge AI Consciousness</span>
+              <span class="pocket-year">2027</span>
+            </button>
+            <div class="pocket-detail" id="prj-4-d">
+              <p class='label'>ENS · 2027</p>
+              <h4>How People Judge AI Consciousness</h4>
+              <p>Status: upcoming</p>
+              
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+        </div>
+        <h3 class="group-label">Selected Technical Projects</h3>
+        <div class="pockets">
+          <article class="pocket" id="prj-5">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-5-d">
+              <span class="pocket-art p-olive" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:70%"></i><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:40%"></i></span>
+                <span class="paper pp-note">grid cells</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">Grid cells for drone self-localisation</span>
+              <span class="pocket-year">2026</span>
+            </button>
+            <div class="pocket-detail" id="prj-5-d">
+              <p class='label'>2026</p>
+              <h4>Grid cells for drone self-localisation</h4>
+              <p>Making a grid-cell path-integration model (roughly, the brain's internal GPS) reproducible for 3D drone localisation. ML for Scientific Discovery, ENS.</p>
+              
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+          <article class="pocket" id="prj-6">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-6-d">
+              <span class="pocket-art p-mauve" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:40%"></i><i style="--h:30%"></i></span>
+                <span class="paper pp-note">panel data</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">Do corporate political donations predict carbon emissions?</span>
+              <span class="pocket-year">2025</span>
+            </button>
+            <div class="pocket-detail" id="prj-6-d">
+              <p class='label'>2025</p>
+              <h4>Do corporate political donations predict carbon emissions?</h4>
+              <p>Built a Corporate Political Leaning index from OpenSecrets donation records for 37 U.S. oil, gas and coal firms across three electoral cycles, and estimated two-way fixed-effects panel models with firm-clustered errors. Democratic-leaning firms cut carbon intensity more, outside Texas. LSE GROUPS.</p>
+              
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+          <article class="pocket" id="prj-7">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-7-d">
+              <span class="pocket-art p-oxblood" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:60%"></i></span>
+                <span class="paper pp-note">Sentence-BERT</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">Narratives of distress</span>
+              <span class="pocket-year">2025</span>
+            </button>
+            <div class="pocket-detail" id="prj-7-d">
+              <p class='label'>2025</p>
+              <h4>Narratives of distress</h4>
+              <p>Unsupervised NLP on around 800 expert-annotated posts from five mental health communities; Sentence-BERT clusters lined up with community boundaries and differed in emotional tone.</p>
+              <p class='links'><a href="https://github.com/sudhajayanand/Coding-Samples/blob/main/Coursework-and-Assessments/DS202_Summative_Unsupervised_Learning_First_Class(70).qmd" target="_blank" rel="noopener">Code ↗<span class="visually-hidden"> for Narratives of distress</span></a></p>
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+          <article class="pocket" id="prj-8">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-8-d">
+              <span class="pocket-art p-sky" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:30%"></i><i style="--h:40%"></i><i style="--h:80%"></i><i style="--h:50%"></i></span>
+                <span class="paper pp-note">inflation</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">Forecasting under structural breaks</span>
+              <span class="pocket-year">2025</span>
+            </button>
+            <div class="pocket-detail" id="prj-8-d">
+              <p class='label'>2025</p>
+              <h4>Forecasting under structural breaks</h4>
+              <p>Regularised regression on 96 years of Yuan-dynasty inflation, where a structural break limited out-of-sample generalisation, plus classifiers predicting Bank of England rate decisions.</p>
+              <p class='links'><a href="https://github.com/sudhajayanand/Coding-Samples/blob/main/Coursework-and-Assessments/DS202-Supervised-Learning-First-Class(78).qmd" target="_blank" rel="noopener">Code ↗<span class="visually-hidden"> for Forecasting under structural breaks</span></a></p>
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+          <article class="pocket" id="prj-9">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-9-d">
+              <span class="pocket-art p-olive" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:50%"></i><i style="--h:70%"></i><i style="--h:30%"></i><i style="--h:60%"></i></span>
+                <span class="paper pp-note">21 EU countries</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">A typology of EU integration regimes</span>
+              <span class="pocket-year">2025</span>
+            </button>
+            <div class="pocket-detail" id="prj-9-d">
+              <p class='label'>2025</p>
+              <h4>A typology of EU integration regimes</h4>
+              <p>Merged five cross-national datasets across 21 EU countries to model how integration policy and ruling-party rhetoric shape anti-immigrant sentiment, using moderation models and Ward's hierarchical clustering. BSc dissertation and CIVICA Engage.</p>
+              
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+          <article class="pocket" id="prj-10">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-10-d">
+              <span class="pocket-art p-mauve" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:80%"></i><i style="--h:50%"></i><i style="--h:60%"></i><i style="--h:30%"></i></span>
+                <span class="paper pp-note">LightGBM</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">Housing price prediction</span>
+              <span class="pocket-year">2024</span>
+            </button>
+            <div class="pocket-detail" id="prj-10-d">
+              <p class='label'>2024</p>
+              <h4>Housing price prediction</h4>
+              <p>End-to-end pipeline on 179,000 Stockholm apartment sales, benchmarking linear, gradient-boosted and neural models; a tuned LightGBM reached 6.9% test MAPE.</p>
+              <p class='links'><a href="https://github.com/sudhajayanand/SSE_ML_Project" target="_blank" rel="noopener">Code ↗<span class="visually-hidden"> for Housing price prediction</span></a></p>
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+          <article class="pocket" id="prj-11">
+            <button class="pocket-btn" type="button" aria-expanded="false" aria-controls="prj-11-d">
+              <span class="pocket-art p-oxblood" aria-hidden="true">
+                <span class="paper pp-lines"><i></i><i></i><i></i><i></i></span>
+                <span class="paper pp-chart"><i style="--h:60%"></i><i style="--h:30%"></i><i style="--h:50%"></i><i style="--h:80%"></i></span>
+                <span class="paper pp-note">LIWC</span>
+                <span class="pocket-front"></span>
+              </span>
+              <span class="pocket-label">Tracking Zelenskyy's public image through the war</span>
+              <span class="pocket-year">2024</span>
+            </button>
+            <div class="pocket-detail" id="prj-11-d">
+              <p class='label'>2024</p>
+              <h4>Tracking Zelenskyy's public image through the war</h4>
+              <p>NLP pipeline on a 7,000+ tweet corpus, combining LIWC psycholinguistic features with sentiment classifiers. Published in the LSE Undergraduate Political Review.</p>
+              
+              <button class="pocket-close" type="button">close folder <span aria-hidden="true">×</span></button>
+            </div>
+          </article>
+        </div>
+
+        <div class="todo">
+          <!-- Edit this list whenever your current work changes -->
+          <h3 class="todo-title">to do list :</h3>
+          <ul>
+            <li>Co-author v2 of the underwater data centres paper (governance &amp; threat modelling)</li>
+            <li>Draft a treaty verification framework for orbital data centres</li>
+            <li>Write up the LLM reasoning project on replicated conjoint experiments</li>
+            <li>Organise OCPSG's first Oxford hackathon</li>
+            <li>Start research on how people judge AI consciousness (Jan 2027)</li>
+          </ul>
+          <p class="todo-note">(last updated December 2026, ask me about any of these)</p>
+        </div>
+      </section>
+
+      <!-- ===================== EXPERIENCE ===================== -->
+      <section class="folder c-mauve" id="experience" role="tabpanel" aria-labelledby="tab-experience" tabindex="-1">
+        <p class="label">Folder 03 · experience &amp; education</p>
+        <h2 class="folder-title">experience</h2>
+
+        <div class="subtabs" role="tablist" aria-label="Experience groups">
+          <button class="subtab" role="tab" id="st-exp-ai"   aria-controls="exp-ai"   type="button">AI Safety &amp; Governance</button>
+          <button class="subtab" role="tab" id="st-exp-cog"  aria-controls="exp-cog"  type="button">Cognitive Science</button>
+          <button class="subtab" role="tab" id="st-exp-lead" aria-controls="exp-lead" type="button">Leadership</button>
+          <button class="subtab" role="tab" id="st-exp-ind"  aria-controls="exp-ind"  type="button">Industry</button>
+          <button class="subtab" role="tab" id="st-exp-soc"  aria-controls="exp-soc"  type="button">Social Science</button>
+          <button class="subtab" role="tab" id="st-education" aria-controls="education" type="button">Education</button>
+        </div>
+
+        <div class="subpanel" id="exp-ai" role="tabpanel" aria-labelledby="st-exp-ai">
+          <h3 class="visually-hidden">AI Safety &amp; Governance</h3>
+          <article class="icard"><p class="date">Nov 2026 –</p><h4>Underwater Data Centres as a Dark-Compute Pathway for Evading International AI Agreements</h4><p class="org">Impact First (Arcadia Impact)</p><p>Co-authoring v2, with full ownership of the governance and threat-modelling sections. Building a monitoring-regime framework from arms-control and maritime-law precedent (IAEA safeguards, CTBT, CWC, Seabed Treaty, UNCLOS), and adapting IAEA acquisition path analysis into an adversary profile, evasion taxonomy and escalation ladder.</p></article>
+          <article class="icard"><p class="date">Nov 2026 –</p><h4>A Proposed Treaty Verification Framework for Orbital Data Centres</h4><p class="org">Impact First (Arcadia Impact) · supervised by Dr Stefano Vergani and Dr Fabio Spagliardi, King's College London</p><p>Assessing how plausible orbital compute is, and designing the treaty provisions and space-governance mechanisms needed to keep it verifiable.</p></article>
+          <article class="icard"><p class="date">Jun 2026 –</p><h4>Research Collaborator, LLM Reasoning Project</h4><p class="org">With Bosco Hung, Jamie Cummins, and Nachiket Midha</p><p>Studying the free-text explanations LLM synthetic agents give in replicated conjoint experiments. Led the literature review on reasoning faithfulness, sycophancy and attribute salience.</p></article>
+          <article class="icard"><p class="date">Mar 2022 – Jul 2024</p><h4>Laidlaw Research Scholar, AI Governance and Public Wellbeing</h4><p class="org">London School of Economics</p><p>Co-led a mixed-methods study on whether AI policymakers and business leaders accurately anticipate AI's effects on public wellbeing. Interviewed EU AI Act policymakers in person (including an MEP and MEP advisers), led the quantitative arm (wellbeing survey, n = 105) and co-authored recommendations for evidence-based AI regulation.</p></article>
+        </div>
+
+        <div class="subpanel" id="exp-cog" role="tabpanel" aria-labelledby="st-exp-cog">
+          <h3 class="visually-hidden">Cognitive Science Research</h3>
+          <article class="icard"><p class="date">Jan 2027 –</p><h4>Research Intern</h4><p class="org">Human Reinforcement Learning lab, LNC², ENS</p><p>Studying AI consciousness.</p></article>
+          <article class="icard"><p class="date">Sep 2022 – Mar 2025</p><h4>Lab Manager and Research Assistant</h4><p class="org">Muthukrishna Lab (Prof. Michael Muthukrishna), LSE</p><p>Promoted from RA to Lab Manager in 10 months, running operations and research grants. On the JTF-funded project on morality and ritual in Namibia: survey design, translation and data cleaning, test sets of Herero compound images for an ML image classifier, and Gestalt and optical-illusion stimuli. Organised the Comity conference at LSE.</p></article>
+        </div>
+
+        <div class="subpanel" id="exp-lead" role="tabpanel" aria-labelledby="st-exp-lead">
+          <h3 class="visually-hidden">Leadership</h3>
+          <article class="icard"><p class="date">Jun 2026 –</p><h4>Co-Director</h4><p class="org">Oxford Computational Political Science Group, Department of Politics and International Relations, University of Oxford</p><p>Running the group's computational social science research programme: designing programme tracks and overseeing recruitment, onboarding and project pipelines. Organising OCPSG's first Oxford hackathon.</p></article>
+          <article class="icard"><p class="date">Sep 2022 – Nov 2025</p><h4>Co-Founder and Editor-in-Chief</h4><p class="org"><i>Irrationale</i>, LSE</p><p>Founded LSE's first undergraduate research journal in the psychological and behavioural sciences. Recruited 40+ student researchers and supervised 10 mixed-methods research groups from design to publication.</p></article>
+          <article class="icard"><p class="date">Sep 2024 – Jan 2025</p><h4>Head Consultant and Project Lead</h4><p class="org">London Strategic Consulting</p><p>Led a five-person team on a UK market-entry engagement for Stardust Zone, reporting directly to the client's CEO.</p></article>
+          <article class="icard"><p class="date">Oct 2022 – Jun 2024</p><h4>Head of Marketing and Operations</h4><p class="org">LSE Economics Society &amp; Business and Investment Group</p><p>Led the rebrand and content strategy, growing engagement by 30%.</p></article>
+        </div>
+
+        <div class="subpanel" id="exp-ind" role="tabpanel" aria-labelledby="st-exp-ind">
+          <h3 class="visually-hidden">Industry</h3>
+          <article class="icard"><p class="date">2025</p><h4>Aspire Programme</h4><p class="org">Boston Consulting Group</p><p>The only London undergraduate selected for the programme.</p></article>
+          <article class="icard"><p class="date">May – Aug 2022</p><h4>Quantitative Analyst (Laidlaw internship)</h4><p class="org">Resony Health</p><p>Analysed behavioural engagement data from an NHS-focused health-tech platform tackling waiting times.</p></article>
+        </div>
+
+        <div class="subpanel" id="exp-soc" role="tabpanel" aria-labelledby="st-exp-soc">
+          <h3 class="visually-hidden">Social Science Research</h3>
+          <article class="icard"><p class="date">Jun – Jul 2025</p><h4>Quantitative Researcher</h4><p class="org">LSE GROUPS</p><p>Panel study of corporate political donations and carbon emissions across 37 U.S. firms; co-author on the white paper.</p></article>
+          <article class="icard"><p class="date">Aug 2023 – Mar 2025</p><h4>Student Researcher</h4><p class="org">CIVICA Engage Research Track · London and Stockholm</p><p>Cross-national modelling of integration policy, ruling-party rhetoric and anti-immigrant sentiment across 21 EU countries.</p></article>
+          <article class="icard"><p class="date">Aug 2023 – Jun 2024</p><h4>Student Researcher, Nationalism and Populism</h4><p class="org">Stockholm School of Economics · supervised by Dr Jonas Brodin</p><p>Seven-country study of right-wing populist support using World Values Survey Wave 7 (n = 14,952). Found that distrust of religious outgroups moderates the religiosity-populism link in the U.S.</p></article>
+        </div>
+
+        <div class="subpanel" id="education" role="tabpanel" aria-labelledby="st-education">
+          <h3 class="visually-hidden">Education</h3>
+          <article class="icard"><p class="date">2026 – 2028</p><h4>MSc Cognitive Science (CogMaster)</h4><p class="org">École Normale Supérieure – PSL, Paris</p><p>Specialisation in Cognitive Modelling, Neurotheory and AI; minor in Data Science.</p></article>
+          <article class="icard"><p class="date">2021 – 2025</p><h4>BSc Psychological and Behavioural Science</h4><p class="org">London School of Economics</p><p>First Class Honours. Best Performer Award (ranked first in cohort, 2023).</p></article>
+          <article class="icard"><p class="date">2023 – 2024</p><h4>Study Abroad (CIVICA exchange), Business and Economics</h4><p class="org">Stockholm School of Economics</p><p>GPA 4.43/5.0, funded by the Turing Scheme.</p></article>
+        </div>
+      </section>
+
+      <!-- ===================== PUBLICATIONS ===================== -->
+      <section class="folder c-oxblood" id="publications" role="tabpanel" aria-labelledby="tab-publications" tabindex="-1">
+        <p class="label">Folder 04 · publications</p>
+        <h2 class="folder-title">publications</h2>
+
+        <div class="subtabs" role="tablist" aria-label="Publication types">
+          <button class="subtab" role="tab" id="st-pub-peer" aria-controls="pub-peer" type="button">Peer-Reviewed</button>
+          <button class="subtab" role="tab" id="st-pub-work" aria-controls="pub-work" type="button">Working Papers &amp; Reports</button>
+          <button class="subtab" role="tab" id="st-pub-ack"  aria-controls="pub-ack"  type="button">Acknowledged</button>
+          <button class="subtab" role="tab" id="st-pub-pres" aria-controls="pub-pres" type="button">Presentations</button>
+        </div>
+
+        <div class="subpanel" id="pub-peer" role="tabpanel" aria-labelledby="st-pub-peer">
+          <h3 class="visually-hidden">Peer-Reviewed</h3>
+          <article class="icard pub" id="pub-jcr"><p class="date">2026</p>
+            <h4>The robustness of mental accounting across 21 countries.</h4>
+            <p class="org">Journal of Consumer Research</p>
+            <p>Priolo, G., Stablum, F., Vacondio, M., … <span class="me">Jagatheesh Jayanand, S.</span>, … &amp; Rubaltelli, E. (2026). Multi-site replication consortium, 100+ authors. <a href="https://doi.org/10.1093/jcr/ucag022" target="_blank" rel="noopener">DOI ↗</a></p></article>
+          <article class="icard pub" id="pub-ukraine"><p class="date">2025</p>
+            <h4>Hobbesian sovereign in 21st century Ukraine: Assessing the impact of the Russo-Ukrainian war on public opinion of Volodymyr Zelenskyy.</h4>
+            <p class="org">LSE Undergraduate Political Review, 8(1), 29–47</p>
+            <p>Sakovych, A. A., <span class="me">Jagatheesh Jayanand, S.</span>, Adesanya, S., &amp; Adesanya, I. (2025).</p></article>
+        </div>
+
+        <div class="subpanel" id="pub-work" role="tabpanel" aria-labelledby="st-pub-work">
+          <h3 class="visually-hidden">Working Papers &amp; Reports</h3>
+          <article class="icard pub" id="pub-underwater"><p class="date">2026</p>
+            <h4>Underwater data centres as a dark-compute pathway for evading international AI agreements.</h4>
+            <p class="org">Working paper · arXiv</p>
+            <p>(2026). Co-author on v2 (in progress); lead on governance and threat modelling. <a href="https://arxiv.org/abs/2609.18824" target="_blank" rel="noopener">arXiv (v1) ↗</a></p></article>
+          <article class="icard pub" id="pub-donating"><p class="date">2025</p>
+            <h4>Donating left, polluting right? The impact of corporate political leanings on environmental performance.</h4>
+            <p class="org">Working paper, LSE GROUPS</p>
+            <p>Tharakan, A., Mysore, A., Chan, H. C. H., Kong, H., Lu, S., <span class="me">Jagatheesh Jayanand, S.</span>, &amp; Wang, Z. (2025). Alphabetical order, equal contribution.</p></article>
+          <article class="icard pub" id="pub-inclusion"><p class="date">2025</p>
+            <h4>Performing inclusion, governing exclusion? Investigating the dynamics of migrant integration in the EU.</h4>
+            <p class="org">BSc dissertation, LSE</p>
+            <p><span class="me">Jagatheesh Jayanand, S.</span> (2025). Supervisor: Dr Ben Tappin.</p></article>
+          <article class="icard pub" id="pub-laidlaw"><p class="date">2024</p>
+            <h4>To what extent do corporate and governmental organisations involved in AI accurately incorporate public welfare into their leadership decisions?</h4>
+            <p class="org">Laidlaw Scholars Research Report, LSE</p>
+            <p>Brotons Batista, E., Dyonmez, I. L., &amp; <span class="me">Jagatheesh Jayanand, S.</span> (2024).</p></article>
+          <article class="icard pub" id="pub-hbf"><p class="date">2022</p>
+            <h4>Addressing human rights concerns in survivors of trafficking and torture.</h4>
+            <p class="org">Helen Bamber Foundation · policy report</p>
+            <p>Helen Bamber Foundation (2022). Policy report; co-author.</p></article>
+        </div>
+
+        <div class="subpanel" id="pub-ack" role="tabpanel" aria-labelledby="st-pub-ack">
+          <h3 class="visually-hidden">Acknowledged Contributions</h3>
+          <article class="icard pub" id="pub-comms"><p class="date">2024</p>
+            <h4>Methodological concerns underlying a lack of evidence for cultural heterogeneity in the replication of psychological effects.</h4>
+            <p class="org">Communications Psychology, 2, 93</p>
+            <p>Schimmelpfennig, R., Spicer, R., …, Henrich, J., &amp; Muthukrishna, M. (2024). Acknowledged for literature search support.</p></article>
+        </div>
+
+        <div class="subpanel" id="pub-pres" role="tabpanel" aria-labelledby="st-pub-pres">
+          <h3 class="visually-hidden">Presentations</h3>
+          <article class="icard pub"><p class="date">2025</p>
+            <h4>Performing inclusion, governing exclusion?</h4>
+            <p class="org">LSE Knowledge Beyond Boundaries Undergraduate Research Conference</p>
+            <p>Visions for the Future panel, 2025 (selected presenter).</p></article>
+          <article class="icard pub"><p class="date">2024</p>
+            <h4>Hobbesian sovereign in 21st century Ukraine.</h4>
+            <p class="org">LSE Knowledge Beyond Boundaries Undergraduate Research Conference</p>
+            <p>Power and Politics panel, 2024 (selected presenter).</p></article>
+          <article class="icard pub"><p class="date">2024</p>
+            <h4>Populism, anti-elitism, and right-wing populist support: A cross-cultural investigation.</h4>
+            <p class="org">LSE Knowledge Beyond Boundaries Undergraduate Research Conference</p>
+            <p>Power and Politics panel, 2024 (selected presenter).</p></article>
+        </div>
+      </section>
+
+      <!-- ===================== AWARDS ===================== -->
+      <section class="folder c-olive" id="awards" role="tabpanel" aria-labelledby="tab-awards" tabindex="-1">
+        <p class="label">Folder 05 · awards &amp; fellowships</p>
+        <h2 class="folder-title">awards &amp; fellowships</h2>
+        <ul class="awards">
+          <li class="icard"><p class="date">2023</p><h3>Best Performer Award, BSc Psychological and Behavioural Science, LSE</h3><p>Ranked first in cohort</p></li>
+          <li class="icard"><p class="date">2023</p><h3>Turing Scheme Grant</h3><p>Living and travel costs for study abroad at the Stockholm School of Economics</p></li>
+          <li class="icard"><p class="date">2022</p><h3>Laidlaw Leadership and Research Scholarship, LSE</h3><p>1 of 25 scholars; £6,000 research and £1,500 fieldwork funding</p></li>
+          <li class="icard"><p class="date">2022</p><h3>Jury Prize, Runner-up</h3><p>Behavioural Science Foundations to Real-World Applications Forum, LSE</p></li>
+          <li class="icard"><p class="date">2020</p><h3>Yale Young Global Scholars</h3><p>Politics, Law and Economics session</p></li>
+        </ul>
+      </section>
+
+      <!-- ===================== WRITING ===================== -->
+      <section class="folder c-blush" id="writing" role="tabpanel" aria-labelledby="tab-writing" tabindex="-1">
+        <p class="label">Folder 06 · writing</p>
+        <h2 class="folder-title">writing</h2>
+        <!-- Replace [MY-SUBSTACK-NAME] below (3 places, including data-substack) with your Substack handle,
+             e.g. if your Substack is https://sudha.substack.com, write sudha -->
+        <p class="intro">
+          I write on <a href="https://[MY-SUBSTACK-NAME].substack.com/" target="_blank" rel="noopener">Substack</a>,
+          mostly about AI, minds, and whatever I can't stop thinking about that week. Latest posts below,
+          or subscribe directly.
         </p>
-        <div class="position">
-          MSc Cognitive Science (CogMaster) · École Normale Supérieure – PSL, Paris<br>
-          Resident in AI Safety · Impact First (Arcadia Impact)
+        <div class="substack" data-substack="[MY-SUBSTACK-NAME]">
+          <div class="substack-embed" hidden></div>
+          <a class="substack-card icard" href="https://[MY-SUBSTACK-NAME].substack.com/" target="_blank" rel="noopener">
+            <span class="date">Newsletter</span>
+            <span class="sc-title">Read the newsletter on Substack ↗</span>
+            <span class="sc-text">Mostly about AI, minds, and whatever I can't stop thinking about that week.</span>
+          </a>
         </div>
-      </div>
-
-      <!-- Add your headshot as assets/profile.jpg (portrait, about 4:5). Until then a dithered placeholder shows. -->
-      <figure class="photo" tabindex="0" aria-label="Portrait of Sudha Jayanand. Hover or focus to see the original photo.">
-        <div class="photo-inner">
-          <img src="assets/profile.jpg" alt="Sudha Jayanand" width="240" height="300">
-          <canvas class="photo-dither" width="240" height="300" aria-hidden="true"></canvas>
-        </div>
-        <svg class="photo-frame" viewBox="0 0 280 340" aria-hidden="true" focusable="false">
-          <path d="M8 10 C70 4 150 12 272 7 C276 90 270 200 274 332 C190 336 90 329 6 334 C9 240 3 120 8 10 Z" />
-          <path d="M18 19 C90 15 170 21 262 17 C265 100 260 210 263 322 C180 325 100 319 17 323 C20 230 15 130 18 19 Z" />
-        </svg>
-        <figcaption>fig. 1 — subject, dithered</figcaption>
-      </figure>
+      </section>
     </div>
-
-    <div class="bio-panel">
-      <canvas class="constellation" aria-hidden="true"></canvas>
-      <span class="note note-bl" aria-hidden="true">last modified: 2026-12-21</span>
-      <span class="note note-br" aria-hidden="true">ver 2.0</span>
-      <div class="bio">
-        <h2 class="visually-hidden">About</h2>
-        <p>
-          I'm a cognitive science student at the École Normale Supérieure, interested in social and political cognition, technology policy, and AI governance. Previously, I graduated from the London School of Economics, and spent a year abroad at the Stockholm School of Economics as a CIVICA student.
-        </p>
-        <p>
-          My interest in cognitive science grew out of cyberpolitics, populism, and a deep curiosity about how institutions can be redesigned for a fairer distribution of power. I believe the governance of AI will matter as much this century as nuclear arms control did in the last, and that it will only work if it is built on a real understanding of how people and machines think.
-          I hope to bridge human–AI interaction research and AI policy, bringing the rigour of cognitive science to the question of how we keep increasingly capable systems accountable.
-        </p>
-        <div class="hero-links">
-          <a href="mailto:sudharsana.jayanand@ens.psl.eu">Email (ENS)</a>
-          <a href="mailto:sudha.jjayanand@gmail.com">Email (Personal)</a>
-          <a href="https://www.linkedin.com/in/sudhajjayanand" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/sudhajayanand" target="_blank" rel="noopener">GitHub</a>
-          <a href="#writing">Substack</a>
-          <a href="cv.pdf" target="_blank" rel="noopener">CV ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== RESEARCH ===================== -->
-  <section id="research">
-    <h2 class="section-label"><span class="section-no">§01</span> Research &amp; Projects</h2>
-
-    <h3 class="group-label">AI Safety &amp; Governance</h3>
-    <div class="cards">
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-001</span><span>0x575D</span></div>
-        <h4 class="card-title">Underwater Data Centres as a Dark-Compute Pathway for Evading International AI Agreements</h4>
-        <p class="card-meta">Arcadia Impact (Impact First) · 2026</p>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span class="status"><span class="dot" aria-hidden="true"></span>v2 in progress</span></p>
-        <p class="card-links"><a href="https://arxiv.org/abs/2609.18824" target="_blank" rel="noopener">Paper (v1) ↗</a></p>
-      </article>
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-002</span><span>0x42CE</span></div>
-        <h4 class="card-title">A Proposed Treaty Verification Framework for Orbital Data Centres</h4>
-        <p class="card-meta">Arcadia Impact (Impact First) · 2026</p>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span class="status"><span class="dot" aria-hidden="true"></span>In progress</span></p>
-      </article>
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-003</span><span>0x3D08</span></div>
-        <h4 class="card-title">How Do LLMs Reason? Evidence from Replicating Conjoint Experiments in the Social Sciences</h4>
-        <p class="card-meta">With Bosco Hung, Jamie Cummins, and Nachiket Midha · 2026</p>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span class="status"><span class="dot" aria-hidden="true"></span>In progress</span></p>
-      </article>
-    </div>
-
-    <h3 class="group-label">Cognitive Science &amp; AI</h3>
-    <div class="cards">
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-004</span><span>0x0F09</span></div>
-        <h4 class="card-title">How People Judge AI Consciousness</h4>
-        <p class="card-meta">ENS · 2027</p>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span class="status"><span class="dot" aria-hidden="true"></span>Upcoming</span></p>
-      </article>
-    </div>
-
-    <h3 class="group-label">Selected Technical Projects</h3>
-    <div class="cards">
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-005</span><span>0x3A77</span><span>2026</span></div>
-        <h4 class="card-title">Grid cells for drone self-localisation</h4>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span>Making a grid-cell path-integration model (roughly, the brain's internal GPS) reproducible for 3D drone localisation. ML for Scientific Discovery, ENS.</span></p>
-      </article>
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-006</span><span>0x4BA5</span><span>2025</span></div>
-        <h4 class="card-title">Do corporate political donations predict carbon emissions?</h4>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span>Built a Corporate Political Leaning index from OpenSecrets donation records for 37 U.S. oil, gas and coal firms across three electoral cycles, and estimated two-way fixed-effects panel models with firm-clustered errors. Democratic-leaning firms cut carbon intensity more, outside Texas. LSE GROUPS.</span></p>
-      </article>
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-007</span><span>0x20E3</span><span>2025</span></div>
-        <h4 class="card-title">Narratives of distress</h4>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span>Unsupervised NLP on around 800 expert-annotated posts from five mental health communities; Sentence-BERT clusters lined up with community boundaries and differed in emotional tone.</span></p>
-        <p class="card-links"><a href="https://github.com/sudhajayanand/Coding-Samples/blob/main/Coursework-and-Assessments/DS202_Summative_Unsupervised_Learning_First_Class(70).qmd" target="_blank" rel="noopener">Code ↗<span class="visually-hidden"> for Narratives of distress</span></a></p>
-      </article>
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-008</span><span>0xA782</span><span>2025</span></div>
-        <h4 class="card-title">Forecasting under structural breaks</h4>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span>Regularised regression on 96 years of Yuan-dynasty inflation, where a structural break limited out-of-sample generalisation, plus classifiers predicting Bank of England rate decisions.</span></p>
-        <p class="card-links"><a href="https://github.com/sudhajayanand/Coding-Samples/blob/main/Coursework-and-Assessments/DS202-Supervised-Learning-First-Class(78).qmd" target="_blank" rel="noopener">Code ↗<span class="visually-hidden"> for Forecasting under structural breaks</span></a></p>
-      </article>
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-009</span><span>0x3104</span><span>2025</span></div>
-        <h4 class="card-title">A typology of EU integration regimes</h4>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span>Merged five cross-national datasets across 21 EU countries to model how integration policy and ruling-party rhetoric shape anti-immigrant sentiment, using moderation models and Ward's hierarchical clustering. BSc dissertation and CIVICA Engage.</span></p>
-      </article>
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-010</span><span>0x2FC5</span><span>2024</span></div>
-        <h4 class="card-title">Housing price prediction</h4>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span>End-to-end pipeline on 179,000 Stockholm apartment sales, benchmarking linear, gradient-boosted and neural models; a tuned LightGBM reached 6.9% test MAPE.</span></p>
-        <p class="card-links"><a href="https://github.com/sudhajayanand/SSE_ML_Project" target="_blank" rel="noopener">Code ↗<span class="visually-hidden"> for Housing price prediction</span></a></p>
-      </article>
-      <article class="card">
-        <div class="card-tags"><span>#PRJ-011</span><span>0xCDFC</span><span>2024</span></div>
-        <h4 class="card-title">Tracking Zelenskyy's public image through the war</h4>
-        <p class="leader"><span class="leader-line" aria-hidden="true"></span><span>NLP pipeline on a 7,000+ tweet corpus, combining LIWC psycholinguistic features with sentiment classifiers. Published in the LSE Undergraduate Political Review.</span></p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===================== EXPERIENCE ===================== -->
-  <section id="experience">
-    <h2 class="section-label"><span class="section-no">§02</span> Experience</h2>
-    <p class="desk-hint" aria-hidden="true">tip: drag windows by their title bars · _ minimises · × closes</p>
-
-    <div class="desktop">
-      <h3 class="group-label">AI Safety &amp; Governance</h3>
-      <div class="windows">
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Underwater Data Centres as a Dark-Compute Pathway for Evading International AI Agreements</h4></div>
-          <div class="win-body">
-            <p class="org">Impact First (Arcadia Impact)</p>
-            <p class="when">Nov 2026 –</p>
-            <p class="exp-desc">Co-authoring v2, with full ownership of the governance and threat-modelling sections. Building a monitoring-regime framework from arms-control and maritime-law precedent (IAEA safeguards, CTBT, CWC, Seabed Treaty, UNCLOS), and adapting IAEA acquisition path analysis into an adversary profile, evasion taxonomy and escalation ladder.</p>
-          </div>
-        </article>
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">A Proposed Treaty Verification Framework for Orbital Data Centres</h4></div>
-          <div class="win-body">
-            <p class="org">Impact First (Arcadia Impact) · supervised by Dr Stefano Vergani and Dr Fabio Spagliardi, King's College London</p>
-            <p class="when">Nov 2026 –</p>
-            <p class="exp-desc">Assessing how plausible orbital compute is, and designing the treaty provisions and space-governance mechanisms needed to keep it verifiable.</p>
-          </div>
-        </article>
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Research Collaborator, LLM Reasoning Project</h4></div>
-          <div class="win-body">
-            <p class="org">With Bosco Hung, Jamie Cummins, and Nachiket Midha</p>
-            <p class="when">Jun 2026 –</p>
-            <p class="exp-desc">Studying the free-text explanations LLM synthetic agents give in replicated conjoint experiments. Led the literature review on reasoning faithfulness, sycophancy and attribute salience.</p>
-          </div>
-        </article>
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Laidlaw Research Scholar, AI Governance and Public Wellbeing</h4></div>
-          <div class="win-body">
-            <p class="org">London School of Economics</p>
-            <p class="when">Mar 2022 – Jul 2024</p>
-            <p class="exp-desc">Co-led a mixed-methods study on whether AI policymakers and business leaders accurately anticipate AI's effects on public wellbeing. Interviewed EU AI Act policymakers in person (including an MEP and MEP advisers), led the quantitative arm (wellbeing survey, n = 105) and co-authored recommendations for evidence-based AI regulation.</p>
-          </div>
-        </article>
-      </div>
-
-      <h3 class="group-label">Cognitive Science Research</h3>
-      <div class="windows">
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Research Intern</h4></div>
-          <div class="win-body">
-            <p class="org">Human Reinforcement Learning lab, LNC², ENS</p>
-            <p class="when">Jan 2027 –</p>
-            <p class="exp-desc">Studying AI consciousness.</p>
-          </div>
-        </article>
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Lab Manager and Research Assistant</h4></div>
-          <div class="win-body">
-            <p class="org">Muthukrishna Lab (Prof. Michael Muthukrishna), LSE</p>
-            <p class="when">Sep 2022 – Mar 2025</p>
-            <p class="exp-desc">Promoted from RA to Lab Manager in 10 months, running operations and research grants. On the JTF-funded project on morality and ritual in Namibia: survey design, translation and data cleaning, test sets of Herero compound images for an ML image classifier, and Gestalt and optical-illusion stimuli. Organised the Comity conference at LSE.</p>
-          </div>
-        </article>
-      </div>
-
-      <h3 class="group-label">Leadership</h3>
-      <div class="windows">
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Co-Director</h4></div>
-          <div class="win-body">
-            <p class="org">Oxford Computational Political Science Group, Department of Politics and International Relations, University of Oxford</p>
-            <p class="when">Jun 2026 –</p>
-            <p class="exp-desc">Running the group's computational social science research programme: designing programme tracks and overseeing recruitment, onboarding and project pipelines. Organising OCPSG's first Oxford hackathon.</p>
-          </div>
-        </article>
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Co-Founder and Editor-in-Chief</h4></div>
-          <div class="win-body">
-            <p class="org"><i>Irrationale</i>, LSE</p>
-            <p class="when">Sep 2022 – Nov 2025</p>
-            <p class="exp-desc">Founded LSE's first undergraduate research journal in the psychological and behavioural sciences. Recruited 40+ student researchers and supervised 10 mixed-methods research groups from design to publication.</p>
-          </div>
-        </article>
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Head Consultant and Project Lead</h4></div>
-          <div class="win-body">
-            <p class="org">London Strategic Consulting</p>
-            <p class="when">Sep 2024 – Jan 2025</p>
-            <p class="exp-desc">Led a five-person team on a UK market-entry engagement for Stardust Zone, reporting directly to the client's CEO.</p>
-          </div>
-        </article>
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Head of Marketing and Operations</h4></div>
-          <div class="win-body">
-            <p class="org">LSE Economics Society &amp; Business and Investment Group</p>
-            <p class="when">Oct 2022 – Jun 2024</p>
-            <p class="exp-desc">Led the rebrand and content strategy, growing engagement by 30%.</p>
-          </div>
-        </article>
-      </div>
-
-      <h3 class="group-label">Industry</h3>
-      <div class="windows">
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Aspire Programme</h4></div>
-          <div class="win-body">
-            <p class="org">Boston Consulting Group</p>
-            <p class="when">2025</p>
-            <p class="exp-desc">The only London undergraduate selected for the programme.</p>
-          </div>
-        </article>
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Quantitative Analyst (Laidlaw internship)</h4></div>
-          <div class="win-body">
-            <p class="org">Resony Health</p>
-            <p class="when">May – Aug 2022</p>
-            <p class="exp-desc">Analysed behavioural engagement data from an NHS-focused health-tech platform tackling waiting times.</p>
-          </div>
-        </article>
-      </div>
-
-      <h3 class="group-label">Social Science Research</h3>
-      <div class="windows">
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Quantitative Researcher</h4></div>
-          <div class="win-body">
-            <p class="org">LSE GROUPS</p>
-            <p class="when">Jun – Jul 2025</p>
-            <p class="exp-desc">Panel study of corporate political donations and carbon emissions across 37 U.S. firms; co-author on the white paper.</p>
-          </div>
-        </article>
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Student Researcher</h4></div>
-          <div class="win-body">
-            <p class="org">CIVICA Engage Research Track · London and Stockholm</p>
-            <p class="when">Aug 2023 – Mar 2025</p>
-            <p class="exp-desc">Cross-national modelling of integration policy, ruling-party rhetoric and anti-immigrant sentiment across 21 EU countries.</p>
-          </div>
-        </article>
-        <article class="win">
-          <div class="win-bar"><h4 class="win-title">Student Researcher, Nationalism and Populism</h4></div>
-          <div class="win-body">
-            <p class="org">Stockholm School of Economics · supervised by Dr Jonas Brodin</p>
-            <p class="when">Aug 2023 – Jun 2024</p>
-            <p class="exp-desc">Seven-country study of right-wing populist support using World Values Survey Wave 7 (n = 14,952). Found that distrust of religious outgroups moderates the religiosity-populism link in the U.S.</p>
-          </div>
-        </article>
-      </div>
-      <div class="taskbar" hidden><span>closed windows:</span> <button type="button" class="restore">Restore all</button></div>
-    </div>
-  </section>
-
-  <!-- ===================== EDUCATION ===================== -->
-  <section id="education">
-    <h2 class="section-label"><span class="section-no">§03</span> Education</h2>
-    <ul class="edu">
-      <li>
-        <span class="edu-when">2026 – 2028</span>
-        <div>
-          <h3>MSc Cognitive Science (CogMaster)</h3>
-          <p class="org">École Normale Supérieure – PSL, Paris</p>
-          <p>Specialisation in Cognitive Modelling, Neurotheory and AI; minor in Data Science.</p>
-        </div>
-      </li>
-      <li>
-        <span class="edu-when">2021 – 2025</span>
-        <div>
-          <h3>BSc Psychological and Behavioural Science</h3>
-          <p class="org">London School of Economics</p>
-          <p>First Class Honours. Best Performer Award (ranked first in cohort, 2023).</p>
-        </div>
-      </li>
-      <li>
-        <span class="edu-when">2023 – 2024</span>
-        <div>
-          <h3>Study Abroad (CIVICA exchange), Business and Economics</h3>
-          <p class="org">Stockholm School of Economics</p>
-          <p>GPA 4.43/5.0, funded by the Turing Scheme.</p>
-        </div>
-      </li>
-    </ul>
-  </section>
-
-  <!-- ===================== PUBLICATIONS ===================== -->
-  <section id="publications">
-    <h2 class="section-label"><span class="section-no">§04</span> Publications</h2>
-
-    <div class="cover">
-      <div class="cover-top">
-        <span class="cover-issue">No. 04 · Winter 2026</span>
-        <span class="cover-price">€0.00<br><small>free to read</small></span>
-      </div>
-      <p class="masthead"><span class="masthead-name">SUDHA JAYANAND</span> <span class="masthead-q">— Quarterly</span></p>
-      <p class="cover-strap">The journal of minds, machines &amp; the institutions between them</p>
-      <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-        <path d="M60 2l9 13 15-6 3 16 16 1-4 15 14 8-10 12 10 12-14 8 4 15-16 1-3 16-15-6-9 13-9-13-15 6-3-16-16-1 4-15-14-8 10-12-10-12 14-8-4-15 16-1 3-16 15 6z"/>
-        <text x="60" y="56" text-anchor="middle">PEER-</text>
-        <text x="60" y="74" text-anchor="middle">REVIEWED!</text>
-      </svg>
-      <ul class="cover-lines">
-        <li class="cl-lead"><a href="#pub-jcr"><span class="cl-kicker">Inside: 21 countries</span> The robustness of mental accounting</a></li>
-        <li><a href="#pub-ukraine"><span class="cl-kicker">War &amp; opinion</span> Hobbesian sovereign in 21st century Ukraine</a></li>
-        <li><a href="#pub-underwater"><span class="cl-kicker">Exclusive</span> Underwater data centres as a dark-compute pathway</a></li>
-        <li><a href="#pub-donating"><span class="cl-kicker">Report</span> Donating left, polluting right?</a></li>
-        <li><a href="#pub-inclusion"><span class="cl-kicker">Dissertation</span> Performing inclusion, governing exclusion?</a></li>
-        <li><a href="#pub-laidlaw"><span class="cl-kicker">Laidlaw report</span> Do AI organisations incorporate public welfare?</a></li>
-      </ul>
-      <div class="cover-foot" aria-hidden="true">
-        <svg class="barcode" viewBox="0 0 60 24" focusable="false"><path d="M1 0h1v24H1zM3 0h2v24H3zM6 0h1v24H6zM9 0h3v24H9zM13 0h1v24h-1zM15 0h1v24h-1zM18 0h2v24h-2zM21 0h1v24h-1zM24 0h3v24h-3zM28 0h1v24h-1zM31 0h2v24h-2zM34 0h1v24h-1zM36 0h1v24h-1zM39 0h3v24h-3zM43 0h1v24h-1zM46 0h2v24h-2zM49 0h1v24h-1zM52 0h1v24h-1zM55 0h3v24h-3z"/></svg>
-        <span>ISSN 0000-SJJ · printed in Paris</span>
-      </div>
-    </div>
-
-    <h3 class="group-label">Peer-Reviewed</h3>
-    <div class="pub-item" id="pub-jcr">
-      Priolo, G., Stablum, F., Vacondio, M., … <span class="me">Jagatheesh Jayanand, S.</span>, … &amp; Rubaltelli, E. (2026).
-      <span class="pub-title">The robustness of mental accounting across 21 countries.</span>
-      <span class="pub-venue">Journal of Consumer Research.</span> Multi-site replication consortium, 100+ authors.
-      <a class="pub-link" href="https://doi.org/10.1093/jcr/ucag022" target="_blank" rel="noopener">DOI ↗</a>
-    </div>
-    <div class="pub-item" id="pub-ukraine">
-      Sakovych, A. A., <span class="me">Jagatheesh Jayanand, S.</span>, Adesanya, S., &amp; Adesanya, I. (2025).
-      <span class="pub-title">Hobbesian sovereign in 21st century Ukraine: Assessing the impact of the Russo-Ukrainian war on public opinion of Volodymyr Zelenskyy.</span>
-      <span class="pub-venue">LSE Undergraduate Political Review, 8(1), 29–47.</span>
-    </div>
-
-    <h3 class="group-label">Working Papers &amp; Reports</h3>
-    <div class="pub-item" id="pub-underwater">
-      (2026).
-      <span class="pub-title">Underwater data centres as a dark-compute pathway for evading international AI agreements.</span>
-      <span class="pub-venue">Co-author on v2 (in progress); lead on governance and threat modelling.</span>
-      <a class="pub-link" href="https://arxiv.org/abs/2609.18824" target="_blank" rel="noopener">arXiv (v1) ↗</a>
-    </div>
-    <div class="pub-item" id="pub-donating">
-      Tharakan, A., Mysore, A., Chan, H. C. H., Kong, H., Lu, S., <span class="me">Jagatheesh Jayanand, S.</span>, &amp; Wang, Z. (2025).
-      <span class="pub-title">Donating left, polluting right? The impact of corporate political leanings on environmental performance.</span>
-      <span class="pub-venue">Working paper, LSE GROUPS. Alphabetical order, equal contribution.</span>
-    </div>
-    <div class="pub-item" id="pub-inclusion">
-      <span class="me">Jagatheesh Jayanand, S.</span> (2025).
-      <span class="pub-title">Performing inclusion, governing exclusion? Investigating the dynamics of migrant integration in the EU.</span>
-      <span class="pub-venue">BSc dissertation, LSE (supervisor: Dr Ben Tappin).</span>
-    </div>
-    <div class="pub-item" id="pub-laidlaw">
-      Brotons Batista, E., Dyonmez, I. L., &amp; <span class="me">Jagatheesh Jayanand, S.</span> (2024).
-      <span class="pub-title">To what extent do corporate and governmental organisations involved in AI accurately incorporate public welfare into their leadership decisions?</span>
-      <span class="pub-venue">Laidlaw Scholars Research Report, LSE.</span>
-    </div>
-    <div class="pub-item">
-      Helen Bamber Foundation (2022).
-      <span class="pub-title">Addressing human rights concerns in survivors of trafficking and torture.</span>
-      <span class="pub-venue">Policy report; co-author.</span>
-    </div>
-
-    <h3 class="group-label">Acknowledged Contributions</h3>
-    <div class="pub-item">
-      Schimmelpfennig, R., Spicer, R., …, Henrich, J., &amp; Muthukrishna, M. (2024).
-      <span class="pub-title">Methodological concerns underlying a lack of evidence for cultural heterogeneity in the replication of psychological effects.</span>
-      <span class="pub-venue">Communications Psychology, 2, 93.</span> Acknowledged for literature search support.
-    </div>
-
-    <h3 class="group-label">Presentations</h3>
-    <div class="pub-item">
-      <span class="pub-title">Performing inclusion, governing exclusion?</span>
-      <span class="pub-venue">LSE Knowledge Beyond Boundaries Undergraduate Research Conference, Visions for the Future panel, 2025 (selected presenter).</span>
-    </div>
-    <div class="pub-item">
-      <span class="pub-title">Hobbesian sovereign in 21st century Ukraine.</span>
-      <span class="pub-venue">LSE Knowledge Beyond Boundaries Undergraduate Research Conference, Power and Politics panel, 2024 (selected presenter).</span>
-    </div>
-    <div class="pub-item">
-      <span class="pub-title">Populism, anti-elitism, and right-wing populist support: A cross-cultural investigation.</span>
-      <span class="pub-venue">LSE Knowledge Beyond Boundaries Undergraduate Research Conference, Power and Politics panel, 2024 (selected presenter).</span>
-    </div>
-  </section>
-
-  <!-- ===================== AWARDS ===================== -->
-  <section id="awards">
-    <h2 class="section-label"><span class="section-no">§05</span> Awards &amp; Fellowships</h2>
-    <ul class="awards">
-      <li><span class="award-name">Best Performer Award, BSc Psychological and Behavioural Science, LSE<small>Ranked first in cohort</small></span><span class="award-year">2023</span></li>
-      <li><span class="award-name">Turing Scheme Grant<small>Living and travel costs for study abroad at the Stockholm School of Economics</small></span><span class="award-year">2023</span></li>
-      <li><span class="award-name">Laidlaw Leadership and Research Scholarship, LSE<small>1 of 25 scholars; £6,000 research and £1,500 fieldwork funding</small></span><span class="award-year">2022</span></li>
-      <li><span class="award-name">Jury Prize, Runner-up<small>Behavioural Science Foundations to Real-World Applications Forum, LSE</small></span><span class="award-year">2022</span></li>
-      <li><span class="award-name">Yale Young Global Scholars<small>Politics, Law and Economics session</small></span><span class="award-year">2020</span></li>
-    </ul>
-  </section>
-
-  <!-- ===================== WRITING ===================== -->
-  <section id="writing">
-    <h2 class="section-label"><span class="section-no">§06</span> Writing</h2>
-    <!-- Replace [MY-SUBSTACK-NAME] below (4 places, including data-substack) with your Substack handle -->
-    <p class="intro">
-      I write on <a href="https://[MY-SUBSTACK-NAME].substack.com/" target="_blank" rel="noopener">Substack</a>,
-      mostly about AI, minds, and whatever I can't stop thinking about that week. Latest posts below,
-      or subscribe directly.
-    </p>
-    <div class="substack" data-substack="[MY-SUBSTACK-NAME]">
-      <div class="substack-embed" hidden></div>
-      <a class="substack-card" href="https://[MY-SUBSTACK-NAME].substack.com/" target="_blank" rel="noopener">
-        <span class="sc-tag">LINK: substack.com · newsletter</span>
-        <span class="sc-title">Read the newsletter on Substack ↗</span>
-        <span class="sc-text">If the embed doesn't load, read directly on Substack: mostly about AI, minds, and whatever I can't stop thinking about that week.</span>
-      </a>
-    </div>
-  </section>
-
+  </div>
 </main>
 
 <footer class="footer">
   <span>© 2026 Sudha Jayanand</span>
   <span>Updated December 2026</span>
-  <button type="button" class="footer-term" data-terminal>press <kbd>`</kbd> for terminal</button>
 </footer>
-
-<!-- ============ TERMINAL ============ -->
-<div class="term" role="dialog" aria-modal="true" aria-labelledby="term-title" hidden>
-  <div class="term-inner">
-    <p class="term-head"><span id="term-title">SJJ-DOS v2.0 · terminal</span> <button type="button" class="term-close" aria-label="Close terminal">[esc]</button></p>
-    <div class="term-out" aria-live="polite"></div>
-    <form class="term-form" autocomplete="off">
-      <label for="term-in"><span aria-hidden="true">guest@sjj:~$</span><span class="visually-hidden">Terminal command</span></label>
-      <input id="term-in" type="text" spellcheck="false" autocapitalize="off">
-    </form>
-  </div>
-</div>
 </body>
 </html>
