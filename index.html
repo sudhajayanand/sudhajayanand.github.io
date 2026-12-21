@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2324508F'/%3E%3Ctext x='50%25' y='60%25' text-anchor='middle' fill='white' font-size='44' font-family='Georgia'%3ESJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2324508F'/%3E%3Ctext x='50%25' y='60%25' text-anchor='middle' fill='white' font-size='44' font-family='Georgia'%3ESJ%3C/text%3E%3C/svg%3E">
 
 <style>
 /* ============ BASE ============ */
@@ -31,13 +31,6 @@ body {
   font-size: 15px; line-height: 1.7; color: var(--ink);
   background: #fff;
 }
-/* Optional photo banner behind the page: add assets/banner.jpg and it shows faintly under a white wash */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1;
-  background:
-    linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)),
-    url("assets/banner.jpg") center / cover no-repeat;
-}
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
@@ -54,8 +47,12 @@ header {
   display: flex; align-items: center; justify-content: space-between;
   min-height: 56px; gap: 16px;
 }
-.nav-name { font-weight: 600; font-size: 0.95em; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+.nav-name { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.95em; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
 .nav-name:hover { text-decoration: none; }
+.logo {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px;
+  background: var(--accent); color: #fff; font: 500 15px/1 var(--serif); letter-spacing: 0.02em;
+}
 nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 22px; }
 nav a {
   position: relative; font-size: 0.84em; color: #6b6f76; white-space: nowrap;
@@ -88,18 +85,26 @@ section.active { display: block; animation: fadeInUp .4s ease; }
 .intro { font-size: 0.92em; color: var(--body); max-width: 640px; margin-bottom: 30px; line-height: 1.8; }
 
 /* ============ HERO ============ */
-.hero { display: flex; gap: 48px; align-items: flex-start; margin-bottom: 0; animation: fadeInUp .6s ease; }
-
-.hero-bio h1 { font-size: 1.7em; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
-.position { font-size: 0.88em; color: #555b64; margin-bottom: 20px; line-height: 1.6; }
-.hero-bio p { font-size: 0.93em; color: var(--body); max-width: 600px; margin-bottom: 16px; line-height: 1.82; }
+.hero { animation: fadeInUp .6s ease; }
+.hero-head { padding-bottom: 26px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+.hero-head h1 { font-family: var(--serif); font-size: 2.7em; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 12px; }
+.position { font-size: 0.92em; color: #555b64; line-height: 1.65; }
+.hero-body { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 56px; align-items: start; }
+.hero-bio p { font-size: 0.95em; color: var(--body); margin-bottom: 16px; line-height: 1.85; }
+.hero-bio p:last-child { margin-bottom: 0; }
 .hero-bio p strong { color: var(--ink); font-weight: 600; }
-.hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.hero-links a {
-  font-size: 0.8em; color: #4d535c; border: 1px solid #dadde2; padding: 4px 12px; border-radius: 4px;
-  background: rgba(255,255,255,0.75); transition: border-color .15s, color .15s;
+.hero-aside h2 {
+  font-size: 0.7em; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); margin-bottom: 10px;
 }
-.hero-links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.hero-links { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.hero-links a {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.86em; color: var(--ink); padding: 9px 0; border-bottom: 1px solid var(--line); transition: color .15s;
+}
+.hero-links a::after { content: "→"; color: var(--faint); transition: transform .15s, color .15s; }
+.hero-links a[target="_blank"]::after { content: "↗"; }
+.hero-links a:hover { color: var(--accent); text-decoration: none; }
+.hero-links a:hover::after { color: var(--accent); transform: translateX(2px); }
 
 /* ============ RESEARCH ============ */
 .paper { margin-bottom: 30px; transition: transform .15s ease; }
@@ -178,8 +183,8 @@ footer {
   nav { justify-content: flex-start; gap: 0 16px; flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
   nav::-webkit-scrollbar { display: none; }
   nav a { padding: 10px 0; font-size: 0.8em; }
-  .hero { flex-direction: column; gap: 22px; }
-  .hero-photo img, .hero-photo .initials { width: 112px; height: 112px; }
+  .hero-head h1 { font-size: 2.1em; }
+  .hero-body { grid-template-columns: 1fr; gap: 32px; }
   .exp-item, .award-item, .mini-head { flex-direction: column; gap: 2px; }
   .page { padding: 36px 20px 80px; }
 }
@@ -190,7 +195,7 @@ footer {
 <!-- ============ HEADER ============ -->
 <header>
   <div class="nav-inner">
-    <a class="nav-name" href="#about">Sudha Jayanand</a>
+    <a class="nav-name" href="#about"><span class="logo" aria-hidden="true">SJ</span>Sudha Jayanand</a>
     <nav>
       <a href="#about">About</a>
       <a href="#research">Research & Projects</a>
@@ -207,17 +212,15 @@ footer {
   <!-- ===================== ABOUT ===================== -->
   <section id="about">
     <div class="hero">
-      <!-- Add your headshot as assets/profile.jpg. Until then, an initials circle shows. -->
-      <div class="hero-photo">
-        <img src="assets/profile.jpg" alt="Sudha Jayanand" onerror="this.parentNode.classList.add('noimg')">
-        <div class="initials" aria-hidden="true">SJ</div>
-      </div>
-      <div class="hero-bio">
+      <div class="hero-head">
         <h1>Sudha Jayanand</h1>
         <div class="position">
           MSc Cognitive Science (CogMaster) · École Normale Supérieure – PSL, Paris<br>
           Resident in AI Safety · Impact First (Arcadia Impact)
         </div>
+      </div>
+      <div class="hero-body">
+      <div class="hero-bio">
         <p>
           I'm a cognitive science student at the École Normale Supérieure, interested in social and political cognition, technology policy, and AI governance. Previously, I graduated from the London School of Economics, and spent a year abroad at the Stockholm School of Economics as a CIVICA student. 
         </p>
@@ -225,14 +228,18 @@ footer {
          My interest in cognitive science grew out of cyberpolitics, populism, and a deep curiosity about how institutions can be redesigned for a fairer distribution of power. I believe the governance of AI will matter as much this century as nuclear arms control did in the last, and that it will only work if it is built on a real understanding of how people and machines think. 
           I hope to bridge human–AI interaction research and AI policy, bringing the rigour of cognitive science to the question of how we keep increasingly capable systems accountable.
         </p>
+      </div>
+      <aside class="hero-aside" aria-label="Contact">
+        <h2>Contact</h2>
         <div class="hero-links">
           <a href="mailto:sudharsana.jayanand@ens.psl.eu">Email (ENS)</a>
           <a href="mailto:sudha.jjayanand@gmail.com">Email (Personal)</a>
           <a href="https://www.linkedin.com/in/sudhajjayanand" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/sudhajayanand" target="_blank" rel="noopener">GitHub</a>
           <a href="#writing">Substack</a>
-          <a href="cv.pdf" target="_blank" rel="noopener">CV ↗</a>
+          <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
         </div>
+      </aside>
       </div>
     </div>
 
