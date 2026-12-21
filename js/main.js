@@ -4,6 +4,11 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // run non-essential work after first paint so the page appears immediately
+  var later = function (fn) {
+    var go = function () { (window.requestIdleCallback || setTimeout)(fn, { timeout: 1500 }); };
+    if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
+  };
 
   /* ---------- 1. pixel name (5x7 bitmap font) + decode ---------- */
   var FONT = {
@@ -129,8 +134,10 @@
       ctx.fillText("SJ", W / 2, H * 0.47);
       ditherCanvas();
     };
-    if (img.complete) { if (img.naturalWidth) fromPhoto(); else placeholder(); }
-    else { img.addEventListener("load", fromPhoto); img.addEventListener("error", placeholder); }
+    later(function () {
+      if (img.complete) { if (img.naturalWidth) fromPhoto(); else placeholder(); }
+      else { img.addEventListener("load", fromPhoto); img.addEventListener("error", placeholder); }
+    });
   }
 
   /* ---------- 4. constellation behind About ---------- */
@@ -138,8 +145,9 @@
   if (panel && cc && cc.getContext) {
     var c2 = cc.getContext("2d"), nodes = [], mouse = null, running = false, raf = 0, cw = 0, ch = 0;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), LINK = 110;
-    var size = function () {
-      cw = panel.clientWidth; ch = panel.clientHeight;
+    var size = function (w, h) {
+      if (w === cw && h === ch) return;
+      cw = w; ch = h;
       cc.width = cw * dpr; cc.height = ch * dpr; c2.setTransform(dpr, 0, 0, dpr, 0, 0);
       var n = Math.max(16, Math.min(60, Math.round(cw * ch / 14000)));
       nodes = [];
@@ -165,7 +173,10 @@
         c2.fillRect(a.x - (near ? 2 : 1.2), a.y - (near ? 2 : 1.2), near ? 4 : 2.4, near ? 4 : 2.4);
       }
     };
+    var flip = false;
     var step = function () {
+      flip = !flip;                       // ~30 fps is plenty for a slow drift
+      if (flip) { if (running) raf = requestAnimationFrame(step); return; }
       for (var i = 0; i < nodes.length; i++) {
         var p = nodes[i];
         p.x += p.vx; p.y += p.vy;
@@ -180,11 +191,16 @@
       if (on && !running) { running = true; raf = requestAnimationFrame(step); }
       if (!on) { running = false; cancelAnimationFrame(raf); }
     };
-    size();
-    if ("ResizeObserver" in window) new ResizeObserver(function () { size(); }).observe(panel);
+    // ResizeObserver reports the size after layout, so nothing is measured synchronously
+    later(function () {
+    if ("ResizeObserver" in window) new ResizeObserver(function () { size(panel.clientWidth, panel.clientHeight); }).observe(panel);
+    else size(panel.clientWidth, panel.clientHeight);
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { setRunning(e[0].isIntersecting && !document.hidden); }).observe(panel);
     else setRunning(true);
-    document.addEventListener("visibilitychange", function () { setRunning(!document.hidden && panel.getBoundingClientRect().bottom > 0); });
+    });
+    var onScreen = false;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; }).observe(panel);
+    document.addEventListener("visibilitychange", function () { setRunning(!document.hidden && onScreen); });
     panel.addEventListener("pointermove", function (e) {
       var r = panel.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
       if (RM) draw();
